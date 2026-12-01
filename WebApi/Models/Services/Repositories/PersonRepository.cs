@@ -15,6 +15,8 @@ namespace WebApi.Models.Services.Repositories
             _projectDbContext = projectDbContext;
         } 
         #endregion
+
+        #region [- Update() -]
         public async Task Update(Person person)
         {
             try
@@ -27,6 +29,9 @@ namespace WebApi.Models.Services.Repositories
                 throw;
             }
         }
+        #endregion
+
+        #region [- Delete() -]
         public async Task Delete(Person person)
         {
             try
@@ -40,6 +45,9 @@ namespace WebApi.Models.Services.Repositories
             }
 
         }
+        #endregion
+
+        #region [- Insert() -]
         public async Task Insert(Person person)
         {
             try
@@ -53,6 +61,9 @@ namespace WebApi.Models.Services.Repositories
             }
 
         }
+        #endregion
+
+        #region [- SelectAllPerson() -]
         public async Task<List<Person>> SelectAllPerson()
         {
             try
@@ -64,6 +75,9 @@ namespace WebApi.Models.Services.Repositories
                 throw;
             }
         }
+        #endregion
+
+        #region [- SelectPrsonById() -]
         public async Task<Person?> SelectPrsonById(GetPersonByIdDto getPersonByIdDto)
         {
             try
@@ -76,5 +90,6 @@ namespace WebApi.Models.Services.Repositories
                 throw;
             }
         }
+        #endregion
     }
 }

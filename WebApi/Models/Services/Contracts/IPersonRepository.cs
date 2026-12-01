@@ -6,10 +6,24 @@ namespace WebApi.Models.Services.Contracts
 {
     public interface IPersonRepository
     {
+        #region [- Update() -]
         Task Update(Person person);
+        #endregion
+
+        #region [- Delete() -]
         Task Delete(Person person)  ;
+        #endregion
+
+        #region [- Insert() -]
         Task Insert(Person person)  ;
+        #endregion
+
+        #region [- SelectAllPerson() -]
         Task <List<Person>>SelectAllPerson();
+        #endregion
+
+        #region [- SelectPrsonById() -]
         Task<Person?> SelectPrsonById(GetPersonByIdDto getPersonByIdDto);
+        #endregion
     }
 }
