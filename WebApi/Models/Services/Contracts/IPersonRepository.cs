@@ -22,8 +22,8 @@ namespace WebApi.Models.Services.Contracts
         Task <List<Person>>SelectAllPerson();
         #endregion
 
-        #region [- SelectPrsonById() -]
-        Task<Person?> SelectPrsonById(GetPersonByIdDto getPersonByIdDto);
+        #region [- SelectPersonById() -]
+        Task<Person?> SelectPersonById(GetPersonByIdDto getPersonByIdDto);
         #endregion
     }
 }

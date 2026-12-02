@@ -77,8 +77,8 @@ namespace WebApi.Models.Services.Repositories
         }
         #endregion
 
-        #region [- SelectPrsonById() -]
-        public async Task<Person?> SelectPrsonById(GetPersonByIdDto getPersonByIdDto)
+        #region [- SelectPersonById() -]
+        public async Task<Person?> SelectPersonById(GetPersonByIdDto getPersonByIdDto)
         {
             try
             {

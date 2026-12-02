@@ -17,7 +17,7 @@ namespace WebApi.ApplicationServices.Contracts
         #endregion
 
         #region [- GetPersonDetail() -]
-        Task <DetailPersonDto?> GetPersonDetail(GetPersonByIdDto getPersonByIdDto);
+        //Task <DetailPersonDto?> GetPersonDetail(GetPersonByIdDto getPersonByIdDto);
         #endregion
 
         #region [- GetAllPerson() -]
