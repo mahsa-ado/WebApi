@@ -115,7 +115,7 @@ namespace WebApi.ApplicationServices
         #region [- GetPersonById() -]
         public async Task<PutPersonDto> GetPersonById(GetPersonByIdDto getPersonByIdDto)
         {
-            var person = await _personRepository.SelectPrsonById(getPersonByIdDto);
+            var person = await _personRepository.SelectPersonById(getPersonByIdDto);
             if (person == null)
             {
                 return null;
