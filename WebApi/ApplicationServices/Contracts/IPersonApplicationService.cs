@@ -16,10 +16,6 @@ namespace WebApi.ApplicationServices.Contracts
         Task Put(PutPersonDto putPersonDto);
         #endregion
 
-        #region [- GetPersonDetail() -]
-        //Task <DetailPersonDto?> GetPersonDetail(GetPersonByIdDto getPersonByIdDto);
-        #endregion
-
         #region [- GetAllPerson() -]
         Task<List<GetPersonDto?>> GetAllPerson();
         #endregion

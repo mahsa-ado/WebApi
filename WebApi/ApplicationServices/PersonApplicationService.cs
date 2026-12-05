@@ -67,25 +67,6 @@ namespace WebApi.ApplicationServices
         } 
         #endregion
 
-        #region [- GetPersonDetail() -]
-        //public async Task<DetailPersonDto?> GetPersonDetail(GetPersonByIdDto getPersonByIdDto)
-        //{
-        //    var person = await _personRepository.SelectPrsonById(getPersonByIdDto);
-        //    if (person == null)
-        //    {
-        //        return null;
-        //    }
-        //    var detailperson = new DetailPersonDto
-        //    {
-        //        Id = person.Id,
-        //        FirstName = person.FirstName,
-        //        LastName = person.LastName,
-        //        Age = person.Age,
-        //    };
-        //    return detailperson;
-        //} 
-        #endregion
-
         #region [- GetAllPerson() -]
         public async Task<List<GetPersonDto?>> GetAllPerson()
         {

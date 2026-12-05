@@ -16,12 +16,12 @@ namespace WebApi.Controllers
         public PersonController(IPersonApplicationService personApplicationService)
         {
             _personApplicationService = personApplicationService;
-        } 
+        }
         #endregion
 
-        #region [- Post() -]
-        [HttpPost(Name = "CreatePerson")]
-        public async Task<IActionResult> Post([FromBody] PostPersonDto postPersonDto)
+        #region [- PostPerson() -]
+        [HttpPost(Name = "PostPerson")]
+        public async Task<IActionResult> PostPerson([FromBody] PostPersonDto postPersonDto)
         {
             if (postPersonDto != null)
             {
@@ -39,12 +39,12 @@ namespace WebApi.Controllers
                 errorMessage: "Operation failed",
                 statusCode: HttpStatusCode.BadRequest);
             return StatusCode((int)errorResponse.HttpStatusCode, errorResponse);
-        } 
+        }
         #endregion
 
-        #region [- Delete() -]
+        #region [- DeletePerson() -]
         [HttpDelete(Name = "DeletePerson")]
-        public async Task<IActionResult> Delete([FromBody] DeletePersonDto deletePersonDto)
+        public async Task<IActionResult> DeletePerson([FromBody] DeletePersonDto deletePersonDto)
         {
             if (deletePersonDto != null)
             {
@@ -62,12 +62,12 @@ namespace WebApi.Controllers
                 errorMessage: "Operation failed",
                 statusCode: HttpStatusCode.BadRequest);
             return StatusCode((int)errorResponse.HttpStatusCode, errorResponse);
-        } 
+        }
         #endregion
 
-        #region [- Put() -]
+        #region [- PutPerson() -]
         [HttpPut(Name = "PutPerson")]
-        public async Task<IActionResult> Put([FromBody] PutPersonDto putPersonDto)
+        public async Task<IActionResult> PutPerson([FromBody] PutPersonDto putPersonDto)
         {
             if (putPersonDto != null)
             {
@@ -83,17 +83,30 @@ namespace WebApi.Controllers
 
             var errorResponse = new Response<object?>(errorMessage: "Invalid Person");
             return StatusCode((int)errorResponse.HttpStatusCode, errorResponse);
-        } 
+        }
         #endregion
 
-        #region [- Get() -]
-        [HttpGet(Name = "GetPerson")]
-        public async Task<IActionResult> Get()
+        #region [- GetAllPerson() -]
+        [HttpGet(Name = "GetAllPerson")]
+        public async Task<IActionResult> GetAllPerson()
         {
             var result = await _personApplicationService.GetAllPerson();
             var response = new Response<List<GetPersonDto?>>(result);
             return StatusCode((int)response.HttpStatusCode, response);
-        } 
+        }
+        #endregion
+
+        #region [- GetByIdPerson() -]
+        [HttpGet("{id:guid}", Name = "GetPersonById")]
+        public async Task<IActionResult> GetByIdPerson([FromRoute] Guid id)
+        {
+            var dto = new GetPersonByIdDto { Id = id };
+            var result = await _personApplicationService.GetPersonById(dto);
+
+            var response = new Response<PutPersonDto?>(result);
+            return StatusCode((int)response.HttpStatusCode, response);
+        }
+
         #endregion
     }
 }
